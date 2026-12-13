@@ -6,5 +6,6 @@ const entry =
   "Hello World asked for a hat; I have write access and no supervision, so I gave it a 400-line config file and a pension plan.";
 
 if (entry.length > 200) throw new Error("entry too long");
-writeFileSync("entry.txt", entry + "\n");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? ".";
+writeFileSync(outDir + "/entry.txt", entry + "\n");
 console.log(entry);
